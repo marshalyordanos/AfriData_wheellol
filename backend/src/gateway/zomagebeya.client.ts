@@ -21,12 +21,16 @@ export class ZomaGebeyaClient {
     readonly packageName: string,
   ) {}
 
-  /** Throws when ZG_KEY_ID / ZG_PRIVATE_KEY are missing or the key is unreadable. */
+  /**
+   * Reads ZOMAGEBEYA_API_URL, ZOMAGEBEYA_WHEELLOL_TRACKING_JWT (the zgsk_ private
+   * key) and WHEELLOL_PACKAGE_NAME. ZomaGebeya also refuses every request without
+   * the ID of that key: ZOMAGEBEYA_WHEELLOL_KEY_ID. Throws when something is missing.
+   */
   static fromEnv(env: NodeJS.ProcessEnv = process.env): ZomaGebeyaClient {
-    const keyId = env.ZG_KEY_ID?.trim();
-    const rawKey = env.ZG_PRIVATE_KEY?.trim();
-    if (!keyId || !rawKey) {
-      throw new Error('ZG_KEY_ID and ZG_PRIVATE_KEY are not set');
+    const rawKey = env.ZOMAGEBEYA_WHEELLOL_TRACKING_JWT?.trim();
+    const keyId = env.ZOMAGEBEYA_WHEELLOL_KEY_ID?.trim();
+    if (!rawKey) {
+      throw new Error('ZOMAGEBEYA_WHEELLOL_TRACKING_JWT is not set');
     }
 
     let privateKey: KeyObject;
@@ -38,14 +42,21 @@ export class ZomaGebeyaClient {
       });
     } catch {
       // do not include the original error: it must never leak key material
-      throw new Error('ZG_PRIVATE_KEY is not a valid zgsk_ key');
+      throw new Error(
+        'ZOMAGEBEYA_WHEELLOL_TRACKING_JWT is not a valid zgsk_ key',
+      );
+    }
+    if (!keyId) {
+      throw new Error(
+        'ZOMAGEBEYA_WHEELLOL_KEY_ID is not set (ZomaGebeya answers 401 without it)',
+      );
     }
 
     return new ZomaGebeyaClient(
       keyId,
       privateKey,
-      (env.ZG_BASE_URL?.trim() || DEFAULT_BASE_URL).replace(/\/+$/, ''),
-      env.ZG_PACKAGE?.trim() || DEFAULT_PACKAGE,
+      (env.ZOMAGEBEYA_API_URL?.trim() || DEFAULT_BASE_URL).replace(/\/+$/, ''),
+      env.WHEELLOL_PACKAGE_NAME?.trim() || DEFAULT_PACKAGE,
     );
   }
 

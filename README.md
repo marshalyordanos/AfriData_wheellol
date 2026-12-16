@@ -119,7 +119,8 @@ and forwards it to ZomaGebeya, so the marketer is credited
 ([their server guide](https://api.zomagebeya.com/docs/server-integration)).
 
 1. Ask ZomaGebeya for a signing key for `com.marshalyordanos32.AfriCar3`.
-2. Put `ZG_KEY_ID` and `ZG_PRIVATE_KEY` in `/opt/wheellol/.env`, then run `docker compose up -d backend`.
+2. In `/opt/wheellol/.env` set `ZOMAGEBEYA_API_URL`, `ZOMAGEBEYA_WHEELLOL_TRACKING_JWT` (the `zgsk_...` private key),
+   `WHEELLOL_PACKAGE_NAME` and `ZOMAGEBEYA_WHEELLOL_KEY_ID`, then run `docker compose up -d backend`.
 3. Run `docker compose exec backend npm run test:zomagebeya`. It must print `200`.
 
 Without the key the endpoint answers 503 and the app tries again on its next launch.

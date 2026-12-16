@@ -1,4 +1,4 @@
-// Checks the ZomaGebeya key (ZG_KEY_ID, ZG_PRIVATE_KEY). Records no install.
+// Checks the ZomaGebeya key settings (ZOMAGEBEYA_... in .env). Records no install.
 //   server:  docker compose exec backend npm run test:zomagebeya
 //   local:   npm run build && npm run test:zomagebeya
 const { ZomaGebeyaClient } = require('../dist/gateway/zomagebeya.client');
