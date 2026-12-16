@@ -112,10 +112,23 @@ to `main` builds the images and runs `deploy.sh` on the server with no questions
 If you use domains other than `api.` / `socket.wheellol.com`, also set the repository variables
 `API_DOMAIN` and `SOCKET_DOMAIN`, because the admin is built with them.
 
+### ZomaGebeya install reports
+
+The Android app sends its Play Store referrer to `POST /attribution/install`. The gateway signs it
+and forwards it to ZomaGebeya, so the marketer is credited
+([their server guide](https://api.zomagebeya.com/docs/server-integration)).
+
+1. Ask ZomaGebeya for a signing key for `com.marshalyordanos32.AfriCar3`.
+2. Put `ZG_KEY_ID` and `ZG_PRIVATE_KEY` in `/opt/wheellol/.env`, then run `docker compose up -d backend`.
+3. Run `docker compose exec backend npm run test:zomagebeya`. It must print `200`.
+
+Without the key the endpoint answers 503 and the app tries again on its next launch.
+
 ### Other useful commands (in `/opt/wheellol`)
 
 ```bash
 docker compose ps
 docker compose exec backend npm run seed:catalog      # car types/makes/models
 docker compose exec backend npx prisma migrate status
+docker compose exec backend npm run test:zomagebeya   # checks the ZomaGebeya key, records nothing
 ```

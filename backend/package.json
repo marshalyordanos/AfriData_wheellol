@@ -36,7 +36,8 @@
     "seed:woredas": "node scripts/import-woredas.js",
     "seed:cars": "node scripts/add-supplier-cars.js",
     "db:clear": "node scripts/clear-data.js",
-    "seed:starter": "node scripts/seed-starter-data.js"
+    "seed:starter": "node scripts/seed-starter-data.js",
+    "test:zomagebeya": "node scripts/test-zomagebeya.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.933.0",

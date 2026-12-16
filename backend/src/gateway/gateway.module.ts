@@ -20,6 +20,8 @@ import { NotificationGatewayController } from './notification.gateway.controller
 import { LocationGatewayController } from './location.gateway.controller';
 import { ContractGatewayController } from './contract.gateway.controller';
 import { SupplierGatewayController } from './supplier.gateway.controller';
+import { AttributionGatewayController } from './attribution.gateway.controller';
+import { AttributionService } from './attribution.service';
 
 @Module({
   imports: [
@@ -47,6 +49,8 @@ import { SupplierGatewayController } from './supplier.gateway.controller';
     LocationGatewayController,
     ContractGatewayController,
     SupplierGatewayController,
+    AttributionGatewayController,
   ],
+  providers: [AttributionService],
 })
 export class GatewayModule {}
