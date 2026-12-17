@@ -14,6 +14,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* antd sets .ant-form input[type="file"] { display: block }, which shows our
+   hidden file inputs ("Choose File") and squeezes the text next to them. */
+input[type="file"][hidden] {
+  display: none !important;
+}
+
 .horizontal-dots {
   transform: rotate(90deg);
   color: var(--c-text);

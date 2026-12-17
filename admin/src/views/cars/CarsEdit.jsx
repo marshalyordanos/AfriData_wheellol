@@ -21,8 +21,10 @@ import { useSelector } from "react-redux";
 import CartypesService from "../cartypes/CartypesService";
 import LocationService from "../locations/LocationService";
 import {
+  CAR_DOCUMENTS,
   CarDocumentsEditor,
   CarPhotosEditor,
+  PHOTO_SLOTS,
   appendCarFiles,
   carFilesFromCar,
   countCarFiles,
@@ -471,7 +473,7 @@ const CarsEdit = ({ carId = null, setIsModalOpen, refreshData }) => {
 
       <div className="cf-form-actions">
         <span style={{ flex: 1, alignSelf: "center", fontSize: 12.5, color: "var(--c-text-3)" }}>
-          {counts.slots}/6 photos · {counts.docs}/6 documents
+          {counts.slots}/{PHOTO_SLOTS.length} photos · {counts.docs}/{CAR_DOCUMENTS.length} documents
         </span>
         <Button onClick={() => setIsModalOpen?.(false)}>Cancel</Button>
         <Button loading={submitLoading} type="primary" htmlType="submit">

@@ -32,7 +32,7 @@
 .cf-add .anticon { font-size: 18px; }
 .cf-add:hover { color: var(--c-primary-text); border-color: var(--c-primary); }
 
-.cf-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.cf-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
 .cf-doc { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--c-border); background: var(--c-surface); min-width: 0; }
 .cf-doc.is-done { border-color: rgba(5, 150, 105, .35); }
 .cf-doc-ic { width: 42px; height: 42px; flex: none; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: var(--c-subtle); color: var(--c-text-3); font-size: 19px; }
