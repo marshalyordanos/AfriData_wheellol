@@ -345,6 +345,14 @@ export class CarGatewayController {
     });
   }
 
+  @Get('admin/:id')
+  getCarAdmin(@Param('id') id: string, @Req() req) {
+    return this.carClient.send(PATTERNS.CAR_FIND_BY_ID_ADMIN, {
+      headers: { authorization: req.headers['authorization'] || null },
+      carId: id,
+    });
+  }
+
   @Get()
   searchCars(@Query() query: ListQueryDto, @Req() req) {
     const authHeader = req.headers['authorization'] || null;

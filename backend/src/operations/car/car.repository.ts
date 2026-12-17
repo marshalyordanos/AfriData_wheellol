@@ -6,6 +6,11 @@ import { CarDto, CarSearchFilter } from './car.entity';
 import { RpcException } from '@nestjs/microservices';
 import { ListQueryDto } from '../../common/query/query.dto';
 import { PrismaQueryFeature } from '../../common/query/prisma-query-feature';
+import {
+  CAR_PRIVATE_FIELDS,
+  PUBLIC_USER_SELECT,
+  USER_SECRET_FIELDS,
+} from '../../common/public-car';
 
 @Injectable()
 export class CarRepository {
@@ -232,15 +237,24 @@ export class CarRepository {
   //     },
   //   });
   // }
-  async findById(carId: string, startDate?: string, endDate?: string) {
+  /** full: true = staff / owner view (papers, GPS, owner phone). Default = public view. */
+  async findById(
+    carId: string,
+    startDate?: string,
+    endDate?: string,
+    opts: { full?: boolean } = {},
+  ) {
     const car = await this.prisma.car.findUnique({
       where: { id: carId },
+      omit: opts.full ? {} : CAR_PRIVATE_FIELDS,
       include: {
         make: true,
         model: true,
         insurancePlans: true,
         reviews: true,
-        host: true,
+        host: opts.full
+          ? { omit: USER_SECRET_FIELDS }
+          : { select: PUBLIC_USER_SELECT },
         carType: true,
         bookings: {
           where: { status: 'PENDING' },
@@ -300,8 +314,8 @@ export class CarRepository {
         'make.name',
         'model.name',
         'carType.name',
-        'host.phone',
-        'host.email',
+        // owner phone / email search is for the admin list only
+        ...(opts.onlyApproved ? [] : ['host.phone', 'host.email']),
       ],
     });
 
@@ -359,6 +373,7 @@ export class CarRepository {
       this.prisma.car.findMany({
         ...query,
         where,
+        omit: opts.onlyApproved ? CAR_PRIVATE_FIELDS : {},
         include: {
           make: true,
           model: true,

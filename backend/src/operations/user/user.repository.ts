@@ -21,6 +21,7 @@ import * as queryDto from '../../common/query/query.dto';
 import { PrismaQueryFeature } from '../../common/query/prisma-query-feature';
 
 import * as bcrypt from 'bcrypt';
+import { CAR_PRIVATE_FIELDS, PUBLIC_USER_SELECT } from '../../common/public-car';
 
 @Injectable()
 export class UserRepository {
@@ -280,7 +281,7 @@ export class UserRepository {
           connect: { id: carId },
         },
       },
-      include: { wishlist: true },
+      include: { wishlist: { omit: CAR_PRIVATE_FIELDS } },
     });
   }
 
@@ -292,7 +293,7 @@ export class UserRepository {
           disconnect: { id: carId },
         },
       },
-      include: { wishlist: true },
+      include: { wishlist: { omit: CAR_PRIVATE_FIELDS } },
     });
   }
 
@@ -300,7 +301,14 @@ export class UserRepository {
     return this.prisma.guestProfile.findUnique({
       where: { id: guestId },
       include: {
-        wishlist: { include: { make: true, model: true, host: true } },
+        wishlist: {
+          omit: CAR_PRIVATE_FIELDS,
+          include: {
+            make: true,
+            model: true,
+            host: { select: PUBLIC_USER_SELECT },
+          },
+        },
       },
     });
   }

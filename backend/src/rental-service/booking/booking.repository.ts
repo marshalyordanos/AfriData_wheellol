@@ -29,6 +29,7 @@ import { REDIS_CLIENT } from '../../notify-hub/redis/redis.constants';
 import { createId as cuid } from '@paralleldrive/cuid2';
 import axios from 'axios';
 import { sendSms } from '../../utils/sendSms';
+import { CAR_PRIVATE_FIELDS, USER_SECRET_FIELDS } from '../../common/public-car';
 
 @Injectable()
 export class BookingRepository {
@@ -577,9 +578,12 @@ export class BookingRepository {
     return this.prisma.booking.findUnique({
       where: { id },
       include: {
-        car: { include: { make: true, model: true } },
-        guest: true,
-        host: true,
+        car: {
+          omit: CAR_PRIVATE_FIELDS,
+          include: { make: true, model: true },
+        },
+        guest: { omit: USER_SECRET_FIELDS },
+        host: { omit: USER_SECRET_FIELDS },
         payment: true,
         dispute: true,
         inspections: true,
@@ -590,9 +594,12 @@ export class BookingRepository {
     return this.prisma.booking.findUnique({
       where: { trackingCode: code },
       include: {
-        car: { include: { make: true, model: true } },
-        guest: true,
-        host: true,
+        car: {
+          omit: CAR_PRIVATE_FIELDS,
+          include: { make: true, model: true },
+        },
+        guest: { omit: USER_SECRET_FIELDS },
+        host: { omit: USER_SECRET_FIELDS },
         payment: true,
         dispute: true,
         inspections: true,
@@ -636,9 +643,12 @@ export class BookingRepository {
       this.prisma.booking.findMany({
         ...query,
         include: {
-          car: { include: { make: true, model: true } },
-          guest: true,
-          host: true,
+          car: {
+            omit: CAR_PRIVATE_FIELDS,
+            include: { make: true, model: true },
+          },
+          guest: { omit: USER_SECRET_FIELDS },
+          host: { omit: USER_SECRET_FIELDS },
           payment: true,
           dispute: true,
           inspections: true,
@@ -680,9 +690,12 @@ export class BookingRepository {
       this.prisma.booking.findMany({
         ...query,
         include: {
-          car: { include: { make: true, model: true } },
-          guest: true,
-          host: true,
+          car: {
+            omit: CAR_PRIVATE_FIELDS,
+            include: { make: true, model: true },
+          },
+          guest: { omit: USER_SECRET_FIELDS },
+          host: { omit: USER_SECRET_FIELDS },
           payment: true,
           dispute: true,
           inspections: true,

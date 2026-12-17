@@ -84,13 +84,14 @@ class CarsService {
   }
 
   getCar(id) {
-    return api.get("/cars/" + id).then((response) => {
+    // /cars/admin/:id also returns the papers, GPS and owner phone (hidden from the public /cars/:id)
+    return api.get("/cars/admin/" + id).then((response) => {
       return response.data.data;
     });
   }
   getCarSilent(id) {
     return api
-      .get("/cars/" + id, { suppressErrorToast: true })
+      .get("/cars/admin/" + id, { suppressErrorToast: true })
       .then((response) => response.data.data);
   }
   deleteCar(id) {

@@ -125,6 +125,22 @@ export class CarMessageController {
     }
   }
 
+  // Dashboard view: also papers, GPS and the owner's phone
+  @UseGuards(permissionGuard.PermissionGuard)
+  @CheckPermission('CAR', PermissionActions.READ)
+  @MessagePattern(PATTERNS.CAR_FIND_BY_ID_ADMIN)
+  async findByIdCarAdmin(@Payload() payload: { user: any; carId: string }) {
+    try {
+      const car = await this.usecases.getCarByIdAdmin(
+        payload.carId,
+        payload.user.sub,
+      );
+      return IResponse.success('car fetched successfully', car);
+    } catch (error) {
+      handleCatch(error);
+    }
+  }
+
   @Public()
   @MessagePattern(PATTERNS.CAR_FIND_ALL)
   findAllCar() {

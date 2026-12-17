@@ -118,6 +118,20 @@ export class CarUseCasesImp {
     return this.repo.findById(carId, startDate, endDate);
   }
 
+  /** Everything about a car, for the dashboard: staff, or the owner of the car. */
+  async getCarByIdAdmin(carId: string, userId: string) {
+    const [user, car] = await Promise.all([
+      this.repo.findUserById(userId),
+      this.repo.findById(carId, undefined, undefined, { full: true }),
+    ]);
+    const isCustomerRole = ['GUEST', 'HOST'].includes(user?.role?.name ?? 'GUEST');
+    const isStaff = !!user && (user.isSuperAdmin || user.isStaff || !isCustomerRole);
+    if (!isStaff && (!car || car.hostId !== userId)) {
+      throw new RpcException({ statusCode: 403, message: 'You cannot open this car' });
+    }
+    return car;
+  }
+
   async listCarsByHost(hostId: string): Promise<Car[]> {
     return this.repo.findByHost(hostId);
   }
@@ -128,6 +142,11 @@ export class CarUseCasesImp {
   }
   async searchCarsAdmin(filter: ListQueryDto, userId: string) {
     const user = await this.repo.findUserById(userId);
+
+    // Customers get the public list, without papers, GPS login or owner search
+    if (!user?.isSuperAdmin && !user?.isStaff && (user?.role?.name ?? 'GUEST') === 'GUEST') {
+      return this.searchCars(filter);
+    }
 
     if (user?.role?.name === 'HOST') {
       // Ensure filter is a string

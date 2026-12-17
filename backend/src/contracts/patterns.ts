@@ -99,6 +99,7 @@ export const PATTERNS = {
   CAR_UPDATE: 'car.update',
   CAR_DELETE: 'car.delete',
   CAR_FIND_BY_ID: 'car.findById',
+  CAR_FIND_BY_ID_ADMIN: 'car.findById.admin',
   CAR_FIND_ALL: 'car.findAll',
   CAR_SEARCH_ADMIN: 'car.search.admin',
   CAR_SEARCH: 'car.search',
