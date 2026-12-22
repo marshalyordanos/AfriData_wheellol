@@ -2,11 +2,13 @@ import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { login, selectCurrentUser } from "../../redux/auth/authSlice";
 import { useNavigate, Link } from "react-router-dom";
-import { Button, Form, Input, message, Modal } from "antd";
-import { motion } from "framer-motion";
+import { Button, ConfigProvider, Form, Input, message, Modal } from "antd";
+import { ArrowLeft, Lock, Phone } from "lucide-react";
 import { normalizeEthiopianPhone } from "../../utils/phoneNumber_Formatter";
-import { IoShieldCheckmark } from "react-icons/io5";
-import { FaCarSide, FaHeadset } from "react-icons/fa6"; // from react-icons/fa6 for modern Font Awesome 6 icons
+import logoOnDark from "../../assets/LogoOrange.png";
+import BrandMark from "../landing/BrandMark";
+import { LOGIN_THEME } from "./authTheme";
+import "./login.css";
 
 const LoginPage = () => {
   const dispatch = useDispatch();
@@ -35,7 +37,7 @@ const LoginPage = () => {
     // normalize phone silently before sending
     if (payload.phone) {
       const normalized = normalizeEthiopianPhone(payload.phone);
-      if (normalized) payload.phone = String(normalized) ;
+      if (normalized) payload.phone = String(normalized);
     }
     try {
       const actionResult = await dispatch(login(payload));
@@ -58,6 +60,7 @@ const LoginPage = () => {
   const showModal = () => setIsModalVisible(true);
   const handleCancel = () => {
     setIsModalVisible(false);
+    setForgotStep(1);
     form.resetFields();
   };
 
@@ -116,295 +119,166 @@ const LoginPage = () => {
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
-    },
-  };
-  const headingVariants = {
-    hidden: { opacity: 0, y: -30 },
-    visible: { opacity: 1, y: 0 },
-  };
-  const serviceVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: { opacity: 1, x: 0 },
-  };
-
   return (
-    <div className="min-h-screen flex">
-      {/* Left - Video Side */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/videos/login.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-400/80 to-blue-900/50" />
-        <div className="relative z-10 flex flex-col justify-center items-center text-white p-12">
-          <div className="text-center max-w-md">
-            <motion.h1
-              className="text-5xl font-bold mb-12 mt-10"
-              variants={headingVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              wheellol Car Rental
-            </motion.h1>
+    <ConfigProvider theme={LOGIN_THEME}>
+    <div className="lg-page">
+      {/* Left: brand panel */}
+      <aside className="lg-panel">
+        <BrandMark className="lg-panel-mark" />
 
-            <motion.div
-              className="space-y-4"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              {[
-                {
-                  text: "Secure & Reliable Service",
-                  icon: (
-                    <IoShieldCheckmark className="text-green-300 text-2xl" />
-                  ),
-                },
-                {
-                  text: "Fast Delivery Network",
-                  icon: <FaCarSide className="text-blue-300 text-2xl" />,
-                },
-                {
-                  text: "24/7 Customer Support",
-                  icon: <FaHeadset className="text-purple-300 text-2xl" />,
-                },
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  className="flex items-center gap-4 bg-white/10 backdrop-blur-md rounded-xl p-4 shadow-md"
-                  variants={serviceVariants}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
-                  whileHover={{
-                    scale: 1.03,
-                    backgroundColor: "rgba(255,255,255,0.15)",
-                    transition: { duration: 0.2 },
-                  }}
-                >
-                  {item.icon}
-                  <span className="text-lg">{item.text}</span>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
+        <Link to="/" className="lg-panel-logo" aria-label="Wheellol home">
+          <img src={logoOnDark} alt="" />
+        </Link>
+
+        <div className="lg-panel-body">
+          <p className="lg-kicker">Wheellol admin</p>
+          <h2 className="lg-panel-title">
+            For the Wheellol
+            <br />
+            team only.
+          </h2>
+          <dl className="lg-roles">
+            <div>
+              <dt>Staff</dt>
+              <dd>Bookings, listing approvals and disputes.</dd>
+            </div>
+          </dl>
         </div>
-      </div>
 
-      {/* Right - Form Side */}
-      <div className="bg-white flex-1 flex items-center justify-center px-6 sm:px-10 md:px-16 lg:px-20">
-        <div className="w-full max-w-sm">
-          <div className="text-center mb-8">
-            <img
-              src={"./logo.png"}
-              alt="Logo"
-              className="h-20 mx-auto mb-4 drop-shadow-md"
-            />
-            <p className="text-2xl font-semibold text-gray-800">Login</p>
-          </div>
+        <p className="lg-panel-foot">
+          Renting or listing a car? <Link to="/#get-app">Use the Wheellol app</Link>
+        </p>
+      </aside>
+
+      {/* Right: form */}
+      <main className="lg-main">
+        <div className="lg-top">
+          <Link to="/" className="lg-back">
+            <ArrowLeft size={16} aria-hidden /> Back to Wheellol
+          </Link>
+        </div>
+
+        <div className="lg-form-wrap">
+          <img src="/logo.png" alt="Wheellol" className="lg-mark" />
+          <h1 className="lg-title">Sign in</h1>
+          <p className="lg-sub">Use the phone number and password on your Wheellol staff account.</p>
 
           <Form
             name="basic"
             layout="vertical"
             onFinish={onFinish}
             autoComplete="off"
-            className="space-y-3"
+            requiredMark={false}
+            className="lg-form"
           >
             <Form.Item
-              label="Phone"
+              label="Phone number"
               name="phone_number"
-              rules={[
-                { required: true, message: "Please input your phone number!" },
-              ]}
+              rules={[{ required: true, message: "Enter your phone number." }]}
             >
               <Input
                 size="large"
-                className="rounded-lg border-gray-300 focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="09… or +251 9…"
+                prefix={<Phone size={16} className="lg-input-icon" aria-hidden />}
               />
             </Form.Item>
 
             <Form.Item
-              label="Password"
+              label={
+                <span className="lg-pass-label">
+                  Password
+                  <button type="button" className="lg-forgot" onClick={showModal}>
+                    Forgot password?
+                  </button>
+                </span>
+              }
               name="password"
-              rules={[
-                { required: true, message: "Please input your password!" },
-              ]}
+              rules={[{ required: true, message: "Enter your password." }]}
             >
               <Input.Password
                 size="large"
-                className="rounded-lg border-gray-300 focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]"
+                autoComplete="current-password"
+                prefix={<Lock size={16} className="lg-input-icon" aria-hidden />}
               />
             </Form.Item>
 
-            <div className="flex justify-between items-center">
-              <Button
-                type="primary"
-                htmlType="submit"
-                loading={loading}
-                block
-                size="large"
-                className="rounded-lg h-[40px] text-xl font-medium"
-                style={{
-                  background: "var(--color-primary)",
-                  borderColor: "var(--color-primary)",
-                }}
-              >
-                Login
-              </Button>
-            </div>
-
-            <div className="text-right mt-2">
-              <Button type="link" onClick={showModal} className="p-0">
-                Forgot Password?
-              </Button>
-            </div>
+            <Button type="primary" htmlType="submit" loading={loading} block size="large" className="lg-submit">
+              Sign in
+            </Button>
           </Form>
 
-          <Modal
-            // title="Forgot Password"
-            open={isModalVisible}
-            onCancel={handleCancel}
-            footer={null}
-            destroyOnClose
-          >
-            <div className="flex  gap-3 items-center my-4">
-              {forgotStep === 2 && (
-                <Button
-                  type="primary"
-                  loading={modalLoading}
-                  className=" h-[30px] rounded-lg"
-                  style={{
-                    background: "var(--color-primary)",
-                    color: "white",
-                  }}
-                  onClick={() => {
-                    setForgotStep(1);
-                  }}
-                >
-                  back{" "}
-                </Button>
-              )}
-              <p>Forgot Passowrd</p>
-            </div>
-            {forgotStep === 1 ? (
-              <>
-                <p className="mb-4 text-gray-500 text-sm">
-                  Enter your phone number and we'll send a verification code
-                  (OTP) to your phone.
-                </p>
-                <Form
-                  form={form}
-                  onFinish={handleForgotPassword}
-                  layout="vertical"
-                >
-                  <Form.Item
-                    name="phone"
-                    label="Phone Number"
-                    rules={[
-                      {
-                        required: true,
-                        message: "Please input your phone number!",
-                      },
-                    ]}
-                  >
-                    <Input
-                      size="large"
-                      placeholder="e.g. 251911123456"
-                      className="rounded-lg"
-                    />
-                  </Form.Item>
-                  <Form.Item>
-                    <Button
-                      type="primary"
-                      htmlType="submit"
-                      loading={modalLoading}
-                      className="w-full h-[40px] rounded-lg"
-                      style={{
-                        background: "var(--color-primary)",
-                        color: "white",
-                      }}
-                    >
-                      Send Verification Code
-                    </Button>
-                  </Form.Item>
-                </Form>
-              </>
-            ) : (
-              <>
-                <p className="mb-4 text-gray-500 text-sm">
-                  Enter the OTP you received and choose a new password. Phone is
-                  pre-filled.
-                </p>
-                <Form
-                  form={form}
-                  onFinish={handleForgotPassword}
-                  layout="vertical"
-                  initialValues={{ phone: forgotPhone }}
-                >
-                  <Form.Item
-                    name="phone"
-                    label="Phone Number"
-                    rules={[{ required: true }]}
-                  >
-                    <Input size="large" className="rounded-lg" />
-                  </Form.Item>
-
-                  <Form.Item
-                    name="otp"
-                    label="Verification Code (OTP)"
-                    rules={[{ required: true }]}
-                  >
-                    <Input size="large" className="rounded-lg" />
-                  </Form.Item>
-
-                  <Form.Item
-                    name="newPassword"
-                    label="New Password"
-                    rules={[{ required: true, min: 6 }]}
-                  >
-                    <Input.Password size="large" className="rounded-lg" />
-                  </Form.Item>
-
-                  <Form.Item>
-                    <Button
-                      type="primary"
-                      htmlType="submit"
-                      loading={modalLoading}
-                      className="w-full h-[40px] rounded-lg"
-                      style={{
-                        background: "var(--color-primary)",
-                        color: "white",
-                      }}
-                    >
-                      Reset Password
-                    </Button>
-                  </Form.Item>
-                </Form>
-              </>
-            )}
-          </Modal>
-
-          <div className="text-center mt-6 text-sm text-gray-600">
-            Don’t have an account?{" "}
-            <Link
-              to="/register"
-              className="text-[#628DBA] font-semibold hover:underline"
-            >
-              Register
-            </Link>
-          </div>
         </div>
-      </div>
+      </main>
+
+      <Modal
+        open={isModalVisible}
+        onCancel={handleCancel}
+        footer={null}
+        destroyOnClose
+        width={440}
+        wrapClassName="lg-modal"
+      >
+        <div className="lg-modal-head">
+          <span className="lg-step">Step {forgotStep} of 2</span>
+          <h3>{forgotStep === 1 ? "Reset your password" : "Choose a new password"}</h3>
+          <p>
+            {forgotStep === 1
+              ? "Enter your phone number and we'll text you a verification code."
+              : "Enter the code we sent to your phone, then pick a new password."}
+          </p>
+        </div>
+
+        {forgotStep === 1 ? (
+          <Form form={form} onFinish={handleForgotPassword} layout="vertical" requiredMark={false} className="lg-form">
+            <Form.Item
+              name="phone"
+              label="Phone number"
+              rules={[{ required: true, message: "Enter your phone number." }]}
+            >
+              <Input size="large" inputMode="tel" placeholder="e.g. 0911123456" />
+            </Form.Item>
+            <Button type="primary" htmlType="submit" loading={modalLoading} block size="large">
+              Send code
+            </Button>
+          </Form>
+        ) : (
+          <Form
+            form={form}
+            onFinish={handleForgotPassword}
+            layout="vertical"
+            requiredMark={false}
+            className="lg-form"
+            initialValues={{ phone: forgotPhone }}
+          >
+            <Form.Item name="phone" label="Phone number" rules={[{ required: true }]}>
+              <Input size="large" inputMode="tel" />
+            </Form.Item>
+
+            <Form.Item name="otp" label="Verification code" rules={[{ required: true }]}>
+              <Input size="large" inputMode="numeric" autoComplete="one-time-code" />
+            </Form.Item>
+
+            <Form.Item
+              name="newPassword"
+              label="New password"
+              rules={[{ required: true, min: 6, message: "Use at least 6 characters." }]}
+            >
+              <Input.Password size="large" autoComplete="new-password" />
+            </Form.Item>
+
+            <Button type="primary" htmlType="submit" loading={modalLoading} block size="large">
+              Reset password
+            </Button>
+            <button type="button" className="lg-modal-back" onClick={() => setForgotStep(1)}>
+              <ArrowLeft size={14} aria-hidden /> Use a different number
+            </button>
+          </Form>
+        )}
+      </Modal>
     </div>
+    </ConfigProvider>
   );
 };
 

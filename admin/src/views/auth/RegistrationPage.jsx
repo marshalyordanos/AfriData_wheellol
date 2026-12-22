@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Button, Form, Input, message } from "antd";
+import { Button, ConfigProvider, Form, Input, message, Modal } from "antd";
+import { ArrowLeft } from "lucide-react";
 import { normalizeEthiopianPhone } from "../../utils/phoneNumber_Formatter";
 import authService from "../../api/auth.service";
-import { Modal } from "antd";
-import { motion } from "framer-motion";
-import { IoShieldCheckmark } from "react-icons/io5";
-import { FaCarSide, FaHeadset } from "react-icons/fa6";
+import logoOnDark from "../../assets/LogoOrange.png";
+import BrandMark from "../landing/BrandMark";
+import { LOGIN_THEME } from "./authTheme";
+import "./login.css";
 
 const RegistrationPage = () => {
   const navigate = useNavigate();
@@ -33,324 +34,184 @@ const RegistrationPage = () => {
       const res = await authService.register(payload);
       if (res?.status === 200 || res?.status === 201 || res?.data?.success) {
         message.success("Registration successful! Please verify your phone.");
-        // store phone and open verification modal
-        const normalizedPhone = normalizeEthiopianPhone(values.phone);
-        setRegisteredPhone(
-          normalizedPhone ? String(normalizedPhone) : String(values.phone)
-        );
+        setRegisteredPhone(normalizedPhone ? String(normalizedPhone) : String(values.phone));
         setVerifyModalVisible(true);
       } else {
-        message.info(
-          "Registration completed. Please check your email and login."
-        );
+        message.info("Registration completed. Please check your email and sign in.");
         navigate("/login");
       }
     } catch (err) {
       console.error("Registration failed:", err);
-      const errMsg =
-        err?.response?.data?.message ||
-        err?.message ||
-        "Registration failed. Try again.";
-      message.error(errMsg);
+      message.error(err?.response?.data?.message || err?.message || "Registration failed. Try again.");
     } finally {
       setLoading(false);
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
-    },
-  };
-
-  const headingVariants = {
-    hidden: { opacity: 0, y: -30 },
-    visible: { opacity: 1, y: 0 },
-  };
-
-  const serviceVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: { opacity: 1, x: 0 },
+  const onVerify = async (vals) => {
+    setVerifyLoading(true);
+    try {
+      await authService.verifyPhoneNumber({ phone: registeredPhone, otp: vals.otp });
+      message.success("Phone verified. You can now sign in.");
+      setVerifyModalVisible(false);
+      navigate("/login");
+    } catch (err) {
+      console.error("Phone verification failed", err);
+      message.error(err?.response?.data?.message || err?.message || "Verification failed.");
+    } finally {
+      setVerifyLoading(false);
+    }
   };
 
   return (
-    <div className="min-h-screen flex">
-      {/* Left Side - Video Background */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/videos/login.mp4" type="video/mp4" />
-        </video>
+    <ConfigProvider theme={LOGIN_THEME}>
+      <div className="lg-page">
+        {/* Left: brand panel */}
+        <aside className="lg-panel">
+          <BrandMark className="lg-panel-mark" />
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-400/80 to-blue-900/50" />
+          <Link to="/" className="lg-panel-logo" aria-label="Wheellol home">
+            <img src={logoOnDark} alt="" />
+          </Link>
 
-        {/* Content */}
-        <div className="relative z-10 flex flex-col justify-center items-center text-white p-12">
-          <div className="text-center max-w-md">
-            <motion.h1
-              className="text-5xl font-bold mb-12 mt-10"
-              variants={headingVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
-              wheellol Car Rental
-            </motion.h1>
-
-            <motion.div
-              className="space-y-4"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              {[
-                {
-                  text: "Secure & Reliable Platform",
-                  icon: (
-                    <IoShieldCheckmark className="text-green-300 text-2xl" />
-                  ),
-                },
-                {
-                  text: "Fast Booking & Listing",
-                  icon: <FaCarSide className="text-blue-300 text-2xl" />,
-                },
-                {
-                  text: "24/7 Host Support",
-                  icon: <FaHeadset className="text-purple-300 text-2xl" />,
-                },
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  className="flex items-center gap-4 bg-white/10 backdrop-blur-md rounded-xl p-4 shadow-md"
-                  variants={serviceVariants}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
-                  whileHover={{
-                    scale: 1.03,
-                    backgroundColor: "rgba(255,255,255,0.15)",
-                    transition: { duration: 0.2 },
-                  }}
-                >
-                  {item.icon}
-                  <span className="text-lg">{item.text}</span>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Side - Registration Form */}
-      <div className="bg-white flex-1 flex items-center justify-center px-6 sm:px-10 md:px-16 lg:px-20">
-        <div className="w-full max-w-sm">
-          <div className="text-center mb-8">
-            <img
-              src={"./logo.png"}
-              alt="Logo"
-              className="h-20 mx-auto mb-4 drop-shadow-md"
-            />
-            <p className="text-2xl font-semibold text-gray-800">Register</p>
+          <div className="lg-panel-body">
+            <p className="lg-kicker">Wheellol hosts</p>
+            <h2 className="lg-panel-title">
+              Put your car
+              <br />
+              to work.
+            </h2>
+            <dl className="lg-roles">
+              <div>
+                <dt>Pricing</dt>
+                <dd>You set the price, the rules and the days it is available.</dd>
+              </div>
+              <div>
+                <dt>Approval</dt>
+                <dd>Every trip request comes to you first.</dd>
+              </div>
+            </dl>
           </div>
 
-          <Form
-            name="registerForm"
-            layout="vertical"
-            onFinish={onFinish}
-            autoComplete="off"
-            form={form}
-            className="space-y-3"
-          >
-            <Form.Item
-              label="First Name"
-              name="firstName"
-              rules={[
-                { required: true, message: "Please input your first name!" },
-              ]}
-            >
-              <Input
-                size="large"
-                placeholder="Enter your first name"
-                className="rounded-lg border-gray-300 focus:border-[var(--color-primary)]"
-              />
-            </Form.Item>
+          <p className="lg-panel-foot">
+            Looking to rent a car? <Link to="/#get-app">Get the Wheellol app</Link>
+          </p>
+        </aside>
 
-            <Form.Item
-              label="Last Name"
-              name="lastName"
-              rules={[
-                { required: true, message: "Please input your last name!" },
-              ]}
-            >
-              <Input
-                size="large"
-                placeholder="Enter your last name"
-                className="rounded-lg border-gray-300 focus:border-[var(--color-primary)]"
-              />
-            </Form.Item>
+        {/* Right: form */}
+        <main className="lg-main">
+          <div className="lg-top">
+            <Link to="/" className="lg-back">
+              <ArrowLeft size={16} aria-hidden /> Back to Wheellol
+            </Link>
+          </div>
 
-            <Form.Item
-              label="Email"
-              name="email"
-              rules={[
-                { required: true, message: "Please input your email!" },
-                { type: "email", message: "Please enter a valid email!" },
-              ]}
-            >
-              <Input
-                size="large"
-                placeholder="Enter your email address"
-                className="rounded-lg border-gray-300 focus:border-[var(--color-primary)]"
-              />
-            </Form.Item>
+          <div className="lg-form-wrap">
+            <img src="/logo.png" alt="Wheellol" className="lg-mark" />
+            <h1 className="lg-title">Create a host account</h1>
+            <p className="lg-sub">List your car on Wheellol. We'll text a code to confirm your phone.</p>
 
-            <Form.Item
-              label="Phone"
-              name="phone"
-              rules={[
-                {
-                  validator: (_, value) => {
-                    if (!value)
-                      return Promise.reject("Please input your phone number!");
-                    const normalized = normalizeEthiopianPhone(value);
-                    // Accept normalized +251XXXXXXXXX or local 9-digit starting with 7 or 9
-                    if (/^\+251\d{9}$/.test(normalized))
-                      return Promise.resolve();
-
-                    const digits = String(value).replace(/[^\d]/g, "");
-                    if (digits.length < 9)
-                      return Promise.reject("Phone number is too short");
-                    return Promise.reject(
-                      "Please enter a valid Ethiopian phone number"
-                    );
-                  },
-                },
-              ]}
-            >
-              <Input
-                size="large"
-                placeholder="Enter your phone number"
-                className="rounded-lg border-gray-300 focus:border-[var(--color-primary)]"
-              />
-            </Form.Item>
-
-            <Form.Item
-              label="Password"
-              name="password"
-              rules={[
-                { required: true, message: "Please input your password!" },
-                {
-                  min: 6,
-                  message: "Password must be at least 6 characters long!",
-                },
-              ]}
-            >
-              <Input.Password
-                size="large"
-                placeholder="Enter a strong password"
-                className="rounded-lg border-gray-300 focus:border-[var(--color-primary)]"
-              />
-            </Form.Item>
-
-            <Form.Item>
-              <Button
-                type="primary"
-                htmlType="submit"
-                loading={loading}
-                block
-                size="large"
-                className="rounded-lg h-[40px] text-xl font-medium"
-                style={{
-                  background: "var(--color-primary)",
-                  borderColor: "var(--color-primary)",
-                }}
-              >
-                Register
-              </Button>
-            </Form.Item>
-
-            <div className="text-center mt-6 text-sm text-gray-600">
-              Already have an account?{" "}
-              <Link
-                to="/login"
-                className="text-[#628DBA] font-semibold hover:underline"
-              >
-                Login
-              </Link>
-            </div>
-          </Form>
-          <Modal
-            title="Verify your phone"
-            open={verifyModalVisible}
-            footer={null}
-            onCancel={() => setVerifyModalVisible(false)}
-            destroyOnClose
-          >
-            <p className="mb-2">
-              A verification code (OTP) was sent to your phone.
-            </p>
             <Form
+              name="registerForm"
               layout="vertical"
-              onFinish={async (vals) => {
-                setVerifyLoading(true);
-                try {
-                  const otp = vals.otp;
-                  await authService.verifyPhoneNumber({
-                    phone: registeredPhone,
-                    otp,
-                  });
-                  message.success("Phone verified. You can now login.");
-                  setVerifyModalVisible(false);
-                  navigate("/login");
-                } catch (err) {
-                  console.error("Phone verification failed", err);
-                  const msg =
-                    err?.response?.data?.message ||
-                    err?.message ||
-                    "Verification failed.";
-                  message.error(msg);
-                } finally {
-                  setVerifyLoading(false);
-                }
-              }}
+              onFinish={onFinish}
+              autoComplete="off"
+              requiredMark={false}
+              form={form}
+              className="lg-form"
             >
               <Form.Item
-                name="otp"
-                label="Verification Code"
+                label="First name"
+                name="firstName"
+                rules={[{ required: true, whitespace: true, message: "Enter your first name." }]}
+              >
+                <Input size="large" autoComplete="given-name" />
+              </Form.Item>
+
+              <Form.Item
+                label="Last name"
+                name="lastName"
+                rules={[{ required: true, whitespace: true, message: "Enter your last name." }]}
+              >
+                <Input size="large" autoComplete="family-name" />
+              </Form.Item>
+
+              <Form.Item
+                label="Email"
+                name="email"
+                rules={[
+                  { required: true, message: "Enter your email." },
+                  { type: "email", message: "Enter a valid email address." },
+                ]}
+              >
+                <Input size="large" autoComplete="email" />
+              </Form.Item>
+
+              <Form.Item
+                label="Phone number"
+                name="phone"
                 rules={[
                   {
-                    required: true,
-                    message: "Please enter the verification code",
+                    validator: (_, value) => {
+                      if (!value) return Promise.reject("Enter your phone number.");
+                      const normalized = normalizeEthiopianPhone(value);
+                      if (/^\+251\d{9}$/.test(normalized)) return Promise.resolve();
+                      const digits = String(value).replace(/[^\d]/g, "");
+                      if (digits.length < 9) return Promise.reject("That phone number is too short.");
+                      return Promise.reject("Enter a valid Ethiopian phone number.");
+                    },
                   },
                 ]}
               >
-                <Input size="large" />
+                <Input size="large" inputMode="tel" autoComplete="tel" placeholder="09… or +251 9…" />
               </Form.Item>
-              <Form.Item>
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  loading={verifyLoading}
-                  className="w-full"
-                  style={{
-                    background: "var(--color-primary)",
-                    borderColor: "var(--color-primary)",
-                  }}
-                >
-                  Verify
-                </Button>
+
+              <Form.Item
+                label="Password"
+                name="password"
+                rules={[
+                  { required: true, message: "Enter a password." },
+                  { min: 6, message: "Use at least 6 characters." },
+                ]}
+              >
+                <Input.Password size="large" autoComplete="new-password" />
               </Form.Item>
+
+              <Button type="primary" htmlType="submit" loading={loading} block size="large" className="lg-submit">
+                Create account
+              </Button>
             </Form>
-          </Modal>
-        </div>
+
+            <p className="lg-register">
+              Already have an account? <Link to="/login">Sign in</Link>
+            </p>
+          </div>
+        </main>
+
+        <Modal
+          open={verifyModalVisible}
+          onCancel={() => setVerifyModalVisible(false)}
+          footer={null}
+          destroyOnClose
+          width={440}
+          wrapClassName="lg-modal"
+        >
+          <div className="lg-modal-head">
+            <span className="lg-step">Last step</span>
+            <h3>Verify your phone</h3>
+            <p>We sent a verification code to your phone. Enter it below.</p>
+          </div>
+          <Form layout="vertical" requiredMark={false} className="lg-form" onFinish={onVerify}>
+            <Form.Item name="otp" label="Verification code" rules={[{ required: true, message: "Enter the code." }]}>
+              <Input size="large" inputMode="numeric" autoComplete="one-time-code" />
+            </Form.Item>
+            <Button type="primary" htmlType="submit" loading={verifyLoading} block size="large">
+              Verify
+            </Button>
+          </Form>
+        </Modal>
       </div>
-    </div>
+    </ConfigProvider>
   );
 };
 

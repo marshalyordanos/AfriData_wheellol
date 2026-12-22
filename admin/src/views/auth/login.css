@@ -1,0 +1,164 @@
+/* Sign-in page for hosts and staff. Brand kit colours only:
+   orange #fc6b38, navy #09234c, white (lighter tones are the same
+   colours at lower opacity). The dashboard's colour variables are
+   redefined here, so the shared form styles (fields.css) follow suit,
+   on the page and in its reset-password popup. */
+.lg-page,
+.lg-modal {
+  --c-bg: #fff;
+  --c-surface: #fff;
+  --c-elevated: #fff;
+  --c-subtle: rgba(9, 35, 76, 0.03);
+  --c-muted: rgba(9, 35, 76, 0.06);
+  --c-border: rgba(9, 35, 76, 0.12);
+  --c-border-strong: rgba(9, 35, 76, 0.2);
+  --c-border-hover: rgba(9, 35, 76, 0.4);
+  --c-text: #09234c;
+  --c-text-2: rgba(9, 35, 76, 0.78);
+  --c-text-3: rgba(9, 35, 76, 0.66);
+  --c-text-4: rgba(9, 35, 76, 0.45);
+  --c-primary: #fc6b38;
+  --c-primary-strong: #fc6b38;
+  --c-primary-text: #09234c;
+  --c-primary-ring: rgba(252, 107, 56, 0.18);
+  --c-shadow: rgba(9, 35, 76, 0.1);
+  --f-shadow: none;
+  color-scheme: light;
+}
+.lg-page {
+  min-height: 100vh;
+  color: #09234c;
+  display: grid;
+  grid-template-columns: minmax(420px, 46%) 1fr;
+  background: var(--c-bg);
+}
+@media (max-width: 960px) {
+  .lg-page { grid-template-columns: 1fr; }
+  .lg-panel { display: none !important; }
+}
+
+/* ---------- brand panel ---------- */
+.lg-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 48px 36px;
+  color: #fff;
+  background: #09234c;
+}
+/* the Wheellol icon, oversized and faint, as the panel's only graphic */
+.lg-panel-mark {
+  position: absolute;
+  z-index: -1;
+  width: 120%;
+  right: -38%;
+  top: -6%;
+  color: rgba(255, 255, 255, 0.05);
+}
+.lg-panel-logo img { height: 38px; width: auto; display: block; }
+.lg-panel-body { margin-top: auto; }
+.lg-kicker {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fc6b38;
+}
+.lg-panel .lg-panel-title {
+  margin: 0;
+  font-family: "Barlow Condensed", "DM Sans", system-ui, sans-serif;
+  font-size: clamp(44px, 4.4vw, 64px);
+  line-height: 0.95;
+  font-weight: 600;
+  color: #fff;
+}
+.lg-roles { margin: 36px 0 0; max-width: 420px; }
+.lg-roles > div {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.lg-roles dt { font-weight: 700; color: #fff; }
+.lg-roles dd { margin: 0; color: rgba(255, 255, 255, 0.75); }
+.lg-panel-foot { margin: 40px 0 0; font-size: 14px; color: rgba(255, 255, 255, 0.6); }
+.lg-panel-foot a { color: #fff; font-weight: 600; border-bottom: 1px solid #fc6b38; }
+.lg-panel-foot a:hover { color: #fc6b38; }
+
+/* ---------- form side ---------- */
+.lg-main { display: flex; flex-direction: column; padding: 28px 32px 48px; }
+.lg-top { display: flex; justify-content: flex-end; }
+.lg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text-3);
+}
+.lg-back:hover { color: var(--c-text); }
+
+.lg-form-wrap { width: 100%; max-width: 380px; margin: auto; padding-top: 32px; }
+.lg-mark { width: 44px; height: 44px; display: block; margin-bottom: 28px; }
+.lg-title { margin: 0; font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; color: var(--c-text); }
+.lg-sub { margin: 8px 0 32px; font-size: 15px; color: var(--c-text-3); }
+
+/* every field here is required: drop the global star from fields.css */
+.lg-form.lg-form .ant-form-item-label > label.ant-form-item-required::before,
+.lg-form.lg-form .ant-form-item-label > label.ant-form-item-required::after { display: none !important; }
+.lg-form .ant-form-item-label { width: 100%; }
+.lg-form .ant-form-item-label > label { width: 100%; }
+.lg-pass-label { display: flex; width: 100%; justify-content: space-between; align-items: baseline; }
+.lg-forgot {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-primary-text);
+  cursor: pointer;
+}
+.lg-forgot { text-decoration: underline; text-decoration-color: #fc6b38; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.lg-forgot:hover { color: #fc6b38; }
+.lg-input-icon { color: var(--c-text-4); margin-right: 4px; }
+.lg-submit { margin-top: 8px; height: 50px !important; font-size: 16px !important; }
+.lg-page .ant-btn-primary:not(:disabled):hover,
+.lg-modal .ant-btn-primary:not(:disabled):hover { background: #09234c !important; color: #fff !important; }
+
+.lg-register { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--c-border); font-size: 14.5px; color: var(--c-text-3); }
+.lg-register a { font-weight: 600; color: var(--c-primary-text); }
+.lg-register a { text-decoration: underline; text-decoration-color: #fc6b38; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.lg-register a:hover { color: #fc6b38; }
+
+/* mobile: show the brand mark and a slim back link only */
+@media (max-width: 960px) {
+  .lg-main { padding: 20px 22px 40px; }
+  .lg-form-wrap { padding-top: 12px; }
+}
+
+/* ---------- forgot-password modal ---------- */
+.lg-modal-head { margin: 4px 0 22px; }
+.lg-step { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #09234c; }
+.lg-step::before { content: ""; width: 18px; height: 3px; background: #fc6b38; }
+.lg-modal-head h3 { margin: 6px 0 6px; font-size: 21px; font-weight: 700; color: var(--c-text); }
+.lg-modal-head p { margin: 0; font-size: 14px; color: var(--c-text-3); }
+.lg-modal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--c-text-3);
+  cursor: pointer;
+}
+.lg-modal-back:hover { color: var(--c-text); }
