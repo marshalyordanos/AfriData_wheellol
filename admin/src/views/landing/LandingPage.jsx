@@ -7,9 +7,8 @@ import BrandMark from "./BrandMark";
 import { FEATURED_CARS } from "./featuredCars";
 import "./landing.css";
 
-/* The Wheellol app, for renters and owners alike. Android only for now:
-   when the iPhone app is out, add Apple's App Store badge to StoreBadges
-   and its trademark line to the footer. */
+/* The Wheellol app, for renters and owners alike, on Android and iPhone. */
+const APP_STORE_URL = "https://apps.apple.com/us/app/wheellol/id6796023671";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.marshalyordanos32.AfriCar3";
 
 /* Social accounts: paste each profile URL here. An icon only appears in
@@ -90,12 +89,15 @@ const FAQ = [
   },
 ];
 
-/* Google's official "Get it on Google Play" badge, unmodified apart from
-   trimming its transparent padding. */
+/* Google's official "Get it on Google Play" badge (trimmed of its
+   transparent padding) and Apple's official "Download on the App Store" badge. */
 const StoreBadges = ({ className = "" }) => (
   <div className={`wl-badges ${className}`}>
     <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer" aria-label="Get Wheellol on Google Play">
       <img src="/landing/badges/google-play.png" alt="Get it on Google Play" />
+    </a>
+    <a href={APP_STORE_URL} target="_blank" rel="noreferrer" aria-label="Download Wheellol on the App Store">
+      <img src="/landing/badges/app-store.svg" alt="Download on the App Store" />
     </a>
   </div>
 );
@@ -252,28 +254,6 @@ const LandingPage = () => {
               <p>More cars are listed in the app.</p>
               <StoreBadges />
             </div>
-            <details className="wl-credits">
-              <summary>Photo credits</summary>
-              <ul>
-                {FEATURED_CARS.map(({ make, model, photo, credit }) => (
-                  <li key={photo}>
-                    {make} {model}:{" "}
-                    <a href={credit.source} target="_blank" rel="noreferrer">
-                      photo
-                    </a>{" "}
-                    by {credit.author},{" "}
-                    {credit.license.url ? (
-                      <a href={credit.license.url} target="_blank" rel="noreferrer">
-                        {credit.license.name}
-                      </a>
-                    ) : (
-                      credit.license.name.toLowerCase()
-                    )}
-                    , via Wikimedia Commons. Cropped, number plates blurred.
-                  </li>
-                ))}
-              </ul>
-            </details>
           </div>
         </section>
 
@@ -467,12 +447,13 @@ const LandingPage = () => {
           <nav aria-label="Get the app">
             <h3>Get the app</h3>
             <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer">Google Play</a>
+            <a href={APP_STORE_URL} target="_blank" rel="noreferrer">App Store</a>
           </nav>
         </div>
         <div className="wl-wrap">
           <div className="wl-footer-base">
             <span>© {new Date().getFullYear()} Wheellol</span>
-            <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
+            <span>Google Play and the Google Play logo are trademarks of Google LLC. App Store is a service mark of Apple Inc.</span>
           </div>
         </div>
       </footer>
