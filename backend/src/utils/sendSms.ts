@@ -35,7 +35,11 @@ export async function sendSms(message: string, phone: string): Promise<void> {
   const body = {
     to: phone,
     message,
-    sender: 'afridatai', // Optional field — uncomment if needed
+    // Must match a sender name approved on the AfroMessage account.
+    // Left out when unset, so AfroMessage uses the account's default.
+    ...(process.env.AFRO_SENDER?.trim() && {
+      sender: process.env.AFRO_SENDER.trim(),
+    }),
   };
 
   try {
