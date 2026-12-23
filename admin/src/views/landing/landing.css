@@ -451,6 +451,13 @@
 .wl-faq details[open] .wl-faq-icon { transform: rotate(45deg); }
 .wl-faq details p { margin: -6px 0 0; padding: 0 48px 24px 0; color: var(--text-2); }
 
+/* ---------- contact ---------- */
+.wl-contact { margin-top: 28px; }
+.wl-contact p { margin: 0 0 10px; color: var(--text-2); }
+.wl-contact a { display: flex; align-items: center; gap: 10px; width: fit-content; padding: 6px 0; font-weight: 600; color: var(--navy); }
+.wl-contact a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.wl-contact svg, .wl-footer-contact svg { flex-shrink: 0; color: var(--orange); }
+
 /* ---------- get the app (orange band, navy text) ---------- */
 .wl-closing { position: relative; isolation: isolate; overflow: hidden; padding: 120px 0; color: var(--navy); background: var(--orange); }
 .wl-closing .wl-h2 { color: var(--navy); }
@@ -460,11 +467,12 @@
 
 /* ---------- footer ---------- */
 .wl-footer { background: var(--navy); color: rgba(255, 255, 255, 0.76); padding: 72px 0 32px; font-size: 15px; }
-.wl-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+.wl-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr 1fr auto; gap: 40px; }
 .wl-footer-brand img { height: 38px; width: auto; }
 .wl-footer-brand p { margin: 16px 0 0; max-width: 22em; }
 .wl-footer h3 { margin: 0 0 14px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); }
 .wl-footer nav a { display: block; padding: 4px 0; color: rgba(255, 255, 255, 0.76); }
+.wl-footer .wl-footer-contact a { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .wl-footer nav a:hover { color: var(--white); }
 .wl-social { display: flex; gap: 10px; margin-top: 22px; }
 .wl-social a {
@@ -489,7 +497,8 @@
   font-size: 13px;
   color: rgba(255, 255, 255, 0.55);
 }
-@media (max-width: 860px) { .wl-footer-grid { grid-template-columns: 1fr 1fr; } .wl-footer-brand { grid-column: 1 / -1; } }
+@media (max-width: 1080px) { .wl-footer-grid { grid-template-columns: 1fr 1fr; } .wl-footer-brand { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .wl-footer-contact { grid-column: 1 / -1; } }
 
 /* ---------- social links: nav, hero, closing band ---------- */
 .wl-social-nav { margin: 0; gap: 8px; }

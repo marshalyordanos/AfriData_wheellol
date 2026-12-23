@@ -148,6 +148,10 @@ const en = {
       },
     ],
   },
+  contact: {
+    title: "Contact us",
+    prompt: "Have another question? Call or email us.",
+  },
   closing: {
     title: ["Your car is parked.", "Let's change that."],
     lede: "Download Wheellol, create a supplier account and add your car.",
@@ -303,6 +307,10 @@ const am = {
         a: "በማንኛውም ጊዜ ከአዳዲስ ደንበኞች መደበቅ ይችላሉ። ተከራይቶ የማያውቅ ከሆነ መሰረዝም ይችላሉ።",
       },
     ],
+  },
+  contact: {
+    title: "ያግኙን",
+    prompt: "ሌላ ጥያቄ አለዎት? ይደውሉልን ወይም ኢሜይል ይላኩልን።",
   },
   closing: {
     title: ["መኪናዎ ቆሟል?", "ሥራ እናስይዘው።"],
