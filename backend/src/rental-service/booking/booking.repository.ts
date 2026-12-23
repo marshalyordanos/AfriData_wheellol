@@ -482,7 +482,7 @@ export class BookingRepository {
           updatedPayment.booking!.id,
         );
         await sendSms(
-          `Your tracking code is ${payment.booking?.trackingCode} Follow your car rental progress or updates using this code.`,
+          `Your Wheellol tracking code is ${payment.booking?.trackingCode}. Follow your car rental progress or updates using this code.`,
           payment.payer?.phone!,
         );
 
