@@ -136,7 +136,7 @@ export class AuthUseCaseImpl {
       );
     }
 
-    await sendSms(`${nums} is your verification code`, data.phone);
+    await sendSms(`Your Wheellol verification code is ${nums}`, data.phone);
 
     // const tokens = await this.generateTokens(user,'1y','1y');
     const tokens = await this.generateTokens(user, 'app');
@@ -178,7 +178,7 @@ export class AuthUseCaseImpl {
     if (!user.isVerified) {
       const nums = generateOtp6();
 
-      await sendSms(`${nums} is your verification code`, user.phone!);
+      await sendSms(`Your Wheellol verification code is ${nums}`, user.phone!);
       await this.authRepository.changeUserOtp(user.id, nums);
       throw new RpcException({
         statusCode: 400,
@@ -239,7 +239,7 @@ export class AuthUseCaseImpl {
     if (!user?.isSuperAdmin && !user.isVerified) {
       const nums = generateOtp6();
 
-      await sendSms(`${nums} is your verification code`, user.phone!);
+      await sendSms(`Your Wheellol verification code is ${nums}`, user.phone!);
       await this.authRepository.changeUserOtp(user.id, nums);
       throw new RpcException({
         statusCode: 400,
@@ -275,7 +275,7 @@ export class AuthUseCaseImpl {
     const nums = generateOtp6();
     await this.authRepository.changeUserOtp(user.id, nums);
 
-    await sendSms(`${nums} is your verification code`, user.phone!);
+    await sendSms(`Your Wheellol verification code is ${nums}`, user.phone!);
     return new IResponse(true, 'OTP sent successfully');
   }
 
@@ -421,7 +421,7 @@ export class AuthUseCaseImpl {
     }
 
     const nums = generateOtp6();
-    await sendSms(`${nums} is your verification code`, phone);
+    await sendSms(`Your Wheellol verification code is ${nums}`, phone);
 
     return this.authRepository.changeUserOtp(user.id, nums);
 
