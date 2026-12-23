@@ -29,6 +29,8 @@
   line-height: 1.6;
   overflow-x: hidden;
 }
+/* index.css sets DM Sans on every element; here text follows its parent. */
+.wl * { font-family: inherit; }
 .wl .wl-h2,
 .wl .wl-hero-title,
 .wl .wl-trip-n,
@@ -143,7 +145,8 @@
 .wl-nav-links a { color: rgba(255, 255, 255, 0.82); transition: color 0.15s ease; }
 .wl-nav-links a:hover { color: var(--orange); }
 .wl-nav-end { margin-left: auto; display: flex; align-items: center; gap: 22px; }
-@media (max-width: 960px) { .wl-nav-links { display: none; } }
+.wl-nav-links a { white-space: nowrap; }
+@media (max-width: 1080px) { .wl-nav-links { display: none; } }
 @media (max-width: 420px) { .wl-logo img { height: 32px; } .wl-nav-end { gap: 14px; } }
 
 .wl-hero-grid {
@@ -297,21 +300,17 @@
 }
 .wl-car-foot > span { display: inline-flex; align-items: center; gap: 5px; }
 .wl-car-foot svg { flex-shrink: 0; }
-.wl-car-note { font-size: 14px; color: var(--text-3); }
-.wl-car-foot { flex-wrap: wrap; gap: 6px 16px; }
-.wl-car-cta { margin-left: auto; white-space: nowrap; }
 .wl-car-cta { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--navy); }
 .wl-car a:hover .wl-car-cta { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.wl-cars-more { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 40px; }
-.wl-cars-more p { margin: 0; font-size: 16px; color: var(--text-2); }
+.wl-cars-more { margin: 32px 0 0; font-size: 16px; color: var(--text-2); }
 
-/* ---------- trip types ---------- */
+/* ---------- renters: three steps ---------- */
 .wl-trips {
   list-style: none;
   margin: 64px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-top: 2px solid var(--navy);
 }
 .wl-trips li { padding: 22px 28px 8px 0; }
@@ -319,12 +318,7 @@
 .wl-trip-n { font-size: 28px; line-height: 1; font-weight: 600; color: var(--orange); }
 .wl-trips h3 { margin: 12px 0 8px; font-size: 21px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
 .wl-trips p { margin: 0; font-size: 15.5px; color: var(--text-2); }
-@media (max-width: 960px) {
-  .wl-trips { grid-template-columns: repeat(2, 1fr); }
-  .wl-trips li:nth-child(3) { padding-left: 0; border-left: 0; }
-  .wl-trips li:nth-child(n + 3) { border-top: 1px solid var(--line); margin-top: 12px; }
-}
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .wl-trips { grid-template-columns: 1fr; }
   .wl-trips li, .wl-trips li + li { padding: 20px 0 6px; border-left: 0; }
   .wl-trips li + li { border-top: 1px solid var(--line); margin-top: 0; }
@@ -394,8 +388,6 @@
 }
 .wl-sheet-label { color: var(--navy); }
 .wl-sheet-state { font-size: 12.5px; font-weight: 600; color: var(--text-3); }
-.wl-sheet li.is-optional .wl-sheet-box { border-style: dashed; border-color: var(--text-3); color: var(--text-3); }
-.wl-sheet li.is-optional .wl-sheet-label { color: var(--text-2); }
 
 .wl-stamp {
   position: absolute;
@@ -508,3 +500,40 @@
 .wl-follow-dark { margin-top: 36px; color: var(--navy); }
 .wl-follow-dark .wl-social a { border-color: rgba(9, 35, 76, 0.45); color: var(--navy); }
 .wl-follow-dark .wl-social a:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+/* ---------- language switch ---------- */
+.wl-lang { display: flex; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 6px; overflow: hidden; }
+.wl-lang button {
+  height: 38px;
+  padding: 0 11px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font: 600 14px/1 "DM Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
+  cursor: pointer;
+}
+.wl-lang button:hover { color: var(--orange); }
+.wl-lang button[aria-pressed="true"] { background: var(--white); color: var(--navy); }
+.wl-lang button:focus-visible { outline-offset: -3px; }
+@media (max-width: 420px) { .wl-lang button { padding: 0 9px; } }
+@media (max-width: 480px) { .wl-nav-cta { display: none; } }
+
+/* ---------- Amharic ----------
+   Ethiopic letters are wide and tall, and have no capitals: a condensed
+   Ethiopic face for the titles, more line height, no letter-spacing. */
+.wl:lang(am) { font-family: "DM Sans", "Noto Sans Ethiopic", system-ui, sans-serif; line-height: 1.75; }
+.wl:lang(am) .wl-h2,
+.wl:lang(am) .wl-hero-title,
+.wl:lang(am) .wl-stamp {
+  font-family: "Barlow Condensed", "Noto Sans Ethiopic", system-ui, sans-serif;
+  font-stretch: 75%;
+  letter-spacing: 0;
+}
+.wl:lang(am) .wl-hero-title { font-size: clamp(44px, 5.6vw, 84px); line-height: 1.16; }
+.wl:lang(am) .wl-h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.25; }
+.wl:lang(am) .wl-kicker,
+.wl:lang(am) .wl-hero-facts dt,
+.wl:lang(am) .wl-sheet-head,
+.wl:lang(am) .wl-footer h3 { font-size: 14px; letter-spacing: 0; }
+.wl:lang(am) .wl-hero-lede { font-size: 18px; }
+.wl:lang(am) .wl-nav-links { gap: 22px; }

@@ -75,7 +75,7 @@ const RegistrationPage = () => {
           </Link>
 
           <div className="lg-panel-body">
-            <p className="lg-kicker">Wheellol hosts</p>
+            <p className="lg-kicker">Wheellol suppliers</p>
             <h2 className="lg-panel-title">
               Put your car
               <br />
@@ -84,11 +84,11 @@ const RegistrationPage = () => {
             <dl className="lg-roles">
               <div>
                 <dt>Pricing</dt>
-                <dd>You set the price, the rules and the days it is available.</dd>
+                <dd>We agree the price with you for every rental.</dd>
               </div>
               <div>
-                <dt>Approval</dt>
-                <dd>Every trip request comes to you first.</dd>
+                <dt>Your car</dt>
+                <dd>Hide it in the app whenever you need it yourself.</dd>
               </div>
             </dl>
           </div>
@@ -108,7 +108,7 @@ const RegistrationPage = () => {
 
           <div className="lg-form-wrap">
             <img src="/logo.png" alt="Wheellol" className="lg-mark" />
-            <h1 className="lg-title">Create a host account</h1>
+            <h1 className="lg-title">Create a supplier account</h1>
             <p className="lg-sub">List your car on Wheellol. We'll text a code to confirm your phone.</p>
 
             <Form
