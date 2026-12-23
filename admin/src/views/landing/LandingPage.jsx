@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Plus } from "lucide-react";
+import { ArrowRight, Check, Mail, Phone as PhoneIcon, Plus } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
 import logoOnDark from "../../assets/LogoOrange.png";
 import BrandMark from "./BrandMark";
@@ -19,6 +19,13 @@ const SOCIAL_LINKS = [
   { name: "TikTok", url: "https://www.tiktok.com/@wheelolcarrentals", Icon: FaTiktok },
   { name: "Instagram", url: "", Icon: FaInstagram },
   { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61597292694498", Icon: FaFacebookF },
+];
+
+/* Customer support. */
+const SUPPORT_EMAIL = "wheelolcarrentals@gmail.com";
+const SUPPORT_PHONES = [
+  { label: "+251 945 652 222", tel: "+251945652222" },
+  { label: "+251 947 171 841", tel: "+251947171841" },
 ];
 
 /* Google's official "Get it on Google Play" badge (trimmed of its
@@ -47,6 +54,21 @@ const SocialLinks = ({ className = "" }) => {
     </div>
   );
 };
+
+const ContactLinks = () => (
+  <>
+    {SUPPORT_PHONES.map(({ label, tel }) => (
+      <a key={tel} href={`tel:${tel}`}>
+        <PhoneIcon size={16} aria-hidden />
+        {label}
+      </a>
+    ))}
+    <a href={`mailto:${SUPPORT_EMAIL}`}>
+      <Mail size={16} aria-hidden />
+      {SUPPORT_EMAIL}
+    </a>
+  </>
+);
 
 const Phone = ({ src, alt, className = "" }) => (
   <div className={`wl-phone ${className}`}>
@@ -309,6 +331,10 @@ const LandingPage = () => {
               <h2 id="faq-title" className="wl-h2">
                 <Lines lines={t.faq.title} />
               </h2>
+              <div id="contact" className="wl-contact">
+                <p>{t.contact.prompt}</p>
+                <ContactLinks />
+              </div>
             </div>
             <div className="wl-faq-list">
               {t.faq.items.map((f) => (
@@ -363,6 +389,10 @@ const LandingPage = () => {
             <h3>{t.footer.app}</h3>
             <a href={PLAY_STORE_URL} target="_blank" rel="noreferrer">Google Play</a>
             <a href={APP_STORE_URL} target="_blank" rel="noreferrer">App Store</a>
+          </nav>
+          <nav className="wl-footer-contact" aria-label={t.contact.title}>
+            <h3>{t.contact.title}</h3>
+            <ContactLinks />
           </nav>
         </div>
         <div className="wl-wrap">
