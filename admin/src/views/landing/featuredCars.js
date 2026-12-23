@@ -1,22 +1,21 @@
-/* Models shown in the "Cars ready for the road" section. Prices are
-   deliberately not shown on the site. The cards are laid out for
-   five models: three across, then two wider ones (see .wl-cars in
-   landing.css).
+/* Models shown in the cars section. Their descriptions are in content.js,
+   under cars.items[id]. Prices are deliberately not shown on the site. The
+   cards are laid out for five models: three across, then two wider ones
+   (see .wl-cars in landing.css).
 
    The photos are not the owners' cars. Each is a freely licensed photo
    of the model from Wikimedia Commons, cropped, with number plates and
-   stickers blurred (public/landing/cars/). The page says so, and lists
-   the credits that the CC BY and CC BY-SA licences require. Keep
-   `credit` filled in when you swap a photo. */
+   stickers blurred (public/landing/cars/). The page doesn't list the
+   credits at the moment; the CC BY and CC BY-SA licences ask for them, so
+   `credit` is kept here. */
 
 const CC_BY_SA_4 = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" };
 
 export const FEATURED_CARS = [
   {
+    id: "lc76",
     make: "Toyota",
     model: "Land Cruiser 76",
-    type: "4x4 wagon",
-    blurb: "Five doors and room for luggage, for long trips on rough roads.",
     photo: "/landing/cars/toyota-land-cruiser-76.jpg",
     // Taken in Bale Mountains National Park, Ethiopia.
     credit: {
@@ -26,10 +25,9 @@ export const FEATURED_CARS = [
     },
   },
   {
+    id: "lc79",
     make: "Toyota",
     model: "Land Cruiser 79",
-    type: "4x4 pickup",
-    blurb: "A pickup with an open bed for gear, supplies and work trips.",
     photo: "/landing/cars/toyota-land-cruiser-79.jpg",
     credit: {
       author: "Ethan Llamas",
@@ -38,10 +36,9 @@ export const FEATURED_CARS = [
     },
   },
   {
+    id: "lc78",
     make: "Toyota",
     model: "Land Cruiser 78",
-    type: "Troop carrier",
-    blurb: "A long body with seats for a group and their bags.",
     photo: "/landing/cars/toyota-land-cruiser-78.jpg",
     credit: {
       author: "Novoklimov",
@@ -50,10 +47,9 @@ export const FEATURED_CARS = [
     },
   },
   {
+    id: "prado",
     make: "Toyota",
     model: "Land Cruiser Prado",
-    type: "4x4 SUV",
-    blurb: "Comfortable on the highway and capable off it.",
     photo: "/landing/cars/toyota-land-cruiser-prado.jpg",
     credit: {
       author: "EurovisionNim",
@@ -63,10 +59,9 @@ export const FEATURED_CARS = [
     },
   },
   {
+    id: "hilux",
     make: "Toyota",
     model: "Hilux Double Cabin",
-    type: "Double-cab pickup",
-    blurb: "Four doors, five seats and an open bed at the back.",
     photo: "/landing/cars/toyota-hilux-double-cabin.jpg",
     credit: {
       author: "Srđan Popović",
